@@ -1,0 +1,21 @@
+-- 예제 7. DELETE 예시
+-- 삭제를 위한 데이터 입력
+INSERT INTO MEMBER
+VALUES ('010');
+-- MEMBER 테이블의 전체 데이터 삭제 (테이블은 그대로 있음)
+DELETE MEMBER;
+
+
+-- 예제 8. FOREIGN KEY로 인해서 삭제가 안될 경우
+-- FOREIGN KEY 제약조건을 해제
+ALTER TABLE EMP
+    DISABLE CONSTRAINT FK_DEPTNO CASCADE;
+
+-- 삭제
+DELETE
+FROM DEPT
+WHERE DEPTNO = '10';
+
+-- FOREIGN KEY 제약조건을 활성화
+ALTER TABLE EMP
+    ENABLE CONSTRAINT FK_DEPTNO;

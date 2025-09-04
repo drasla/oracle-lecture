@@ -1,0 +1,14 @@
+-- 예제1. SAL로 오름차순 정렬
+SELECT *
+FROM EMP
+ORDER BY SAL ASC;
+
+-- 예제2. SAL로 내림차순 정렬
+SELECT *
+FROM EMP
+ORDER BY SAL DESC;
+
+-- 예제3. 여러가지 조건으로 정렬
+SELECT *
+FROM EMP
+ORDER BY JOB ASC, ENAME DESC;

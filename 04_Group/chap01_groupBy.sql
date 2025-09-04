@@ -1,0 +1,38 @@
+-- 예제 1-1. SUM 함수는 한 개의 값을 출력하기 때문에 오류 발생
+SELECT DEPTNO, SUM(SAL)
+FROM EMP;
+
+-- 예제 1-2. DEPTNO를 GROUP으로 지정하여 SUM함수 사용
+SELECT DEPTNO, SUM(SAL)
+FROM EMP
+GROUP BY DEPTNO;
+
+
+-- 예제 2. 부서번호 및 직책별 평균 급여로 정렬하기
+SELECT DEPTNO, JOB, AVG(SAL)
+FROM EMP
+GROUP BY DEPTNO, JOB
+ORDER BY DEPTNO, JOB;
+
+-- 예제 3. 부서코드와 보너스 받는 사원 수를 조회, 부서코드 순으로 정렬
+SELECT DEPTNO AS 부서코드, COUNT(COMM) AS 사원수
+FROM EMP
+WHERE COMM IS NULL
+GROUP BY DEPTNO
+ORDER BY DEPTNO ASC;
+
+
+-- 예제 4-1. 부서코드와 직책에 따른 월급의 평균 구하는데 평균이 2,000 이상일 것. DEPTNO와 JOB으로 정렬.
+SELECT DEPTNO, JOB, AVG(SAL)
+FROM EMP
+GROUP BY DEPTNO, JOB
+HAVING AVG(SAL) >= 2000
+ORDER BY DEPTNO, JOB;
+
+-- 예제 4-2. 부서코드와 급여가 3,000 이상인 직원의 그룹별 평균 조회. DEPTNO로 정렬.
+SELECT DEPTNO, AVG(SAL)
+FROM EMP
+WHERE SAL >= 3000
+GROUP BY DEPTNO
+ORDER BY DEPTNO;
+
